@@ -85,19 +85,18 @@ class PositiveTests extends BasePlaywrightTest {
     @DisplayName("POS-08 | Player can jump with Space key")
     void pos08_playerJumps() {
         game.clickStart();
-        int groundY = (Integer) game.getPage()
-            .evaluate("() => window.__gameState.getPlayerY()");
+        int groundY = ((Number) game.getPage()
+                .evaluate("() => window.__gameState.getPlayerY()")).intValue();
 
         game.pressJump();
         // Give the physics engine one frame to apply velocity
         game.getPage().waitForFunction(
-            "(gY) => window.__gameState.getPlayerY() < gY",
-            groundY,
-            new com.microsoft.playwright.Page.WaitForFunctionOptions().setTimeout(2000)
-        );
+                "(gY) => window.__gameState.getPlayerY() < gY",
+                groundY,
+                new com.microsoft.playwright.Page.WaitForFunctionOptions().setTimeout(2000));
 
-        int newY = (Integer) game.getPage()
-            .evaluate("() => window.__gameState.getPlayerY()");
+        int newY = ((Number) game.getPage()
+                .evaluate("() => window.__gameState.getPlayerY()")).intValue();
         assertThat(newY).isLessThan(groundY);
     }
 
