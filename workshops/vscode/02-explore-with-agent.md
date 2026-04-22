@@ -44,7 +44,7 @@ To invoke it:
 
 1. In Copilot Chat (Agent mode), choose  `Road Runner Exploration Agent` from the dropdown.:
    ```
-   Navigate the Rode Runner game at http://localhost:8080 and produce a full discovery table.
+   Navigate the Rode Runner game at http://localhost:8080 and produce a full discovery table.Open integrated browser to run the app.
    ```
 2. Copilot will use the Playwright MCP to open a real browser, navigate the game, and return a structured table.
 
