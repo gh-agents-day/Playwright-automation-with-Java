@@ -46,6 +46,10 @@ Rules:
   game.getState(), game.getLives(), game.getScore()
 - Use assertThat(locator).isVisible() and assertThat(value).isEqualTo()  
 - Use waitForFunction() NOT waitForTimeout() for state assertions
+- When calling waitForFunction() with options but no JS arg, pass null as the second parameter:
+  `page.waitForFunction("() => expr", null, new Page.WaitForFunctionOptions().setTimeout(2000))`
+- For checking dynamic game objects (obstacles, coins), poll with waitForFunction() instead of
+  a point-in-time assertion — objects may despawn between frames
 - Do NOT call game.goto_() — it runs automatically in @BeforeEach
 
 Generate 5 new test methods. Return complete, compilable Java code only in src/test/java/com/roderunner/tests/AgentGeneratedTests.java.
