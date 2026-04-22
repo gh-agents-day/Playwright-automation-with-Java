@@ -91,6 +91,8 @@ window.__gameState.getState()    // "dead"
 
 In Copilot Chat (not Agent mode — use Ask mode), paste this prompt:
 
+Reference: `#game.js` is the file that defines the `window.__gameState` API used in the game.
+
 ```
 Explain the window.__gameState API exposed in #game.js. 
 List every method with its return type and purpose. 
