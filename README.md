@@ -28,7 +28,7 @@ mvn spring-boot:run
 
 Open `http://localhost:8080` — you should see the **Rode Runner** game.
 
-### 2 — Run the Tests
+### 2 — Run the Tests in another terminal
 
 ```bash
 mvn test
